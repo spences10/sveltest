@@ -225,36 +225,72 @@ describe('Input Component', () => {
 
 ### Modal Component Pattern
 
+These examples use this repository's Vite+ client test project and the
+props of its actual Modal component.
+
 ```typescript
-describe('Modal Component', () => {
-	it('should handle focus management', async () => {
-		await render(Modal, { open: true, children: 'Modal content' });
+import { expect, test, vi } from 'vite-plus/test';
+import { render } from 'vitest-browser-svelte';
+import { page, userEvent } from 'vite-plus/test/browser';
+import Modal from './modal.svelte';
 
-		const modal = page.getByRole('dialog');
-		await expect.element(modal).toBeInTheDocument();
-
-		// Test focus trap
-		await userEvent.keyboard('{Tab}');
-		const close_button = page.getByRole('button', { name: 'Close' });
-		await expect.element(close_button).toBeFocused();
+test('moves focus into the dialog and to its first control', async () => {
+	await render(Modal, {
+		is_open: true,
+		title: 'Test Modal',
+		content_text: 'Modal content',
 	});
-
-	it('should close on escape key', async () => {
-		const close_handler = vi.fn();
-		await render(Modal, { open: true, onclose: close_handler });
-
-		await userEvent.keyboard('{Escape}');
-		expect(close_handler).toHaveBeenCalledOnce();
+	const dialog = page.getByRole('dialog', { name: 'Test Modal' });
+	await expect.element(dialog).toHaveFocus();
+	const close_button = dialog.getByRole('button', {
+		name: 'Close modal',
 	});
+	await userEvent.keyboard('{Tab}');
+	await expect.element(close_button).toHaveFocus();
+});
 
-	it('should prevent background scroll when open', async () => {
-		await render(Modal, { open: true });
+test('requests close on Escape', async () => {
+	const close_handler = vi.fn();
+	await render(Modal, {
+		is_open: true,
+		title: 'Test Modal',
+		onclose: close_handler,
+	});
+	await userEvent.keyboard('{Escape}');
+	expect(close_handler).toHaveBeenCalledOnce();
+});
 
-		const body = page.locator('body');
-		await expect.element(body).toHaveClass('modal-open');
+test('sets body overflow while open', async () => {
+	await render(Modal, { is_open: true });
+	await expect.element(document.body).toHaveStyle({
+		overflow: 'hidden',
 	});
 });
 ```
+
+Vitest Browser uses
+[`toHaveFocus()`](https://vitest.dev/api/browser/assertions.html#tohavefocus)
+rather than Playwright Test's `toBeFocused()`. The first test checks
+initial focus and one Tab; that alone does not prove a focus trap.
+
+For a complete modal, also test repeated forward and reverse Tab,
+wrapping at both ends, Escape closing the dialog, and focus returning
+to its trigger. See the
+[WAI-ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+The current [live Modal example](/components#modal) has a limitation:
+initial focus and the first Tab work, but a second Tab can reach the
+page underneath it while the dialog is still open. Do not read the
+first test as proof that background focus is contained.
+
+As a complementary manual check, open the published example in a fresh
+browser profile and observe the visible focus after each key. If
+another desktop browser is not installed, a guest remote desktop such
+as
+[Cloudbrowser Browser Sandbox](https://cloudbrowser.tv/browser-sandbox)
+can open the public demo. A dropped desktop connection makes a manual
+observation inconclusive; repeat in a working browser. This is an
+optional smoke check, not a replacement for automated assertions,
+other browser engines, or assistive-technology testing.
 
 ### Dropdown/Select Component Pattern
 

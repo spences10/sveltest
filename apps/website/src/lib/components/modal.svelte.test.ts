@@ -229,16 +229,29 @@ describe('Modal Component', () => {
 				.not.toHaveAttribute('aria-labelledby');
 		});
 
-		test('should be focusable', async () => {
+		test('moves focus into the dialog and to its first control', async () => {
 			await render(Modal, {
 				is_open: true,
-				title: 'Focusable Modal',
+				title: 'Test Modal',
+				content_text: 'Modal content',
 			});
 
-			const modal = page.getByTestId('modal');
-			// Test that we can interact with the modal instead of focus state
-			await modal.click();
-			await expect.element(modal).toBeInTheDocument();
+			const dialog = page.getByRole('dialog', {
+				name: 'Test Modal',
+			});
+			await expect.element(dialog).toHaveFocus();
+			const close_button = dialog.getByRole('button', {
+				name: 'Close modal',
+			});
+			await userEvent.keyboard('{Tab}');
+			await expect.element(close_button).toHaveFocus();
+		});
+
+		test('sets body overflow while open', async () => {
+			await render(Modal, { is_open: true });
+			await expect.element(document.body).toHaveStyle({
+				overflow: 'hidden',
+			});
 		});
 	});
 
