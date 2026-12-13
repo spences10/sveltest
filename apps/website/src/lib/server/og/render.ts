@@ -4,6 +4,7 @@ import {
 	type site_card,
 } from '#lib/og/cards.js';
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
+import wasm from '@resvg/resvg-wasm/index_bg.wasm';
 import regular_font from './fonts/inter-400.ttf?inline';
 import bold_font from './fonts/inter-700.ttf?inline';
 
@@ -19,19 +20,7 @@ let wasm_ready: Promise<void> | undefined;
 
 async function initialize_wasm() {
 	// Share initialization across concurrent requests in this isolate.
-	wasm_ready ??= (async () => {
-		if (import.meta.env.CF_PAGES) {
-			// Wrangler supplies a precompiled module; Workers cannot compile bytes.
-			const { default: wasm } =
-				await import('@resvg/resvg-wasm/index_bg.wasm');
-			await initWasm(wasm);
-		} else {
-			// Vite dev, preview and Vitest run in Node, without Wrangler's loader.
-			const { default: data_url } =
-				await import('@resvg/resvg-wasm/index_bg.wasm?url&inline');
-			await initWasm(decode_data_url(data_url));
-		}
-	})();
+	wasm_ready ??= initWasm(wasm);
 	await wasm_ready;
 }
 const font_options = {

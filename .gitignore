@@ -6,6 +6,9 @@ node_modules
 .vercel
 .netlify
 .wrangler
+.cloudflare
+.dev.vars
+.dev.vars.*
 .svelte-kit
 .vitest
 build
