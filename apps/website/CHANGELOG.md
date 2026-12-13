@@ -1,5 +1,15 @@
 # @sveltest/website
 
+## 0.0.3
+
+### Patch Changes
+
+- Keep keyboard focus inside the demo modal on desktop and mobile,
+  restore focus and body overflow on close, and correct the Vitest
+  Browser examples. Thanks to
+  [@laotoutou](https://github.com/laotoutou) for reporting the issues
+  in [#887](https://github.com/spences10/sveltest/pull/887).
+
 ## 0.0.2
 
 ### Patch Changes

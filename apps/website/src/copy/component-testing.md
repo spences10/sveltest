@@ -9,7 +9,8 @@ see [Getting Started](./getting-started).
 
 ## Essential Setup Pattern
 
-Every component test file should start with this setup:
+Run component tests in Vitest Browser Mode. Import only the helpers
+that each test needs:
 
 ```typescript
 import { describe, expect, it, vi } from 'vitest';
@@ -33,7 +34,7 @@ it('should use semantic locators', async () => {
 	// ✅ Semantic queries (preferred - test accessibility)
 	const submit_button = page.getByRole('button', { name: 'Submit' });
 	const email_input = page.getByRole('textbox', { name: 'Email' });
-	const email_label = page.getByLabel('Email address');
+	const email_label = page.getByLabelText('Email address');
 	const welcome_text = page.getByText('Welcome');
 
 	// ✅ Test IDs (when semantic queries aren't possible)
@@ -137,12 +138,19 @@ it('should use correct element roles', async () => {
 ### Button Component Pattern
 
 ```typescript
+import { describe, expect, it, vi } from 'vitest';
+import { page } from 'vitest/browser';
+import { render } from 'vitest-browser-svelte';
+import { createRawSnippet } from 'svelte';
+import Button from './button.svelte';
+
+const children = createRawSnippet(() => ({
+	render: () => '<span>Click me</span>',
+}));
+
 describe('Button Component', () => {
 	it('should render with variant styling', async () => {
-		await render(Button, {
-			variant: 'primary',
-			children: 'Click me',
-		});
+		await render(Button, { variant: 'primary', children });
 
 		const button = page.getByRole('button', { name: 'Click me' });
 		await expect.element(button).toBeInTheDocument();
@@ -151,10 +159,7 @@ describe('Button Component', () => {
 
 	it('should handle click events', async () => {
 		const click_handler = vi.fn();
-		await render(Button, {
-			onclick: click_handler,
-			children: 'Click me',
-		});
+		await render(Button, { onclick: click_handler, children });
 
 		const button = page.getByRole('button', { name: 'Click me' });
 		await button.click();
@@ -163,23 +168,10 @@ describe('Button Component', () => {
 	});
 
 	it('should support disabled state', async () => {
-		await render(Button, { disabled: true, children: 'Disabled' });
+		await render(Button, { disabled: true, children });
 
-		const button = page.getByRole('button', { name: 'Disabled' });
+		const button = page.getByRole('button', { name: 'Click me' });
 		await expect.element(button).toBeDisabled();
-		await expect.element(button).toHaveClass('btn-disabled');
-	});
-
-	it('should handle animations with force click', async () => {
-		await render(AnimatedButton, { children: 'Animated' });
-
-		const button = page.getByRole('button', { name: 'Animated' });
-		// Use force: true for elements that may be animating
-		await button.click({ force: true });
-
-		await expect
-			.element(page.getByText('Animation complete'))
-			.toBeInTheDocument();
 	});
 });
 ```
@@ -225,36 +217,68 @@ describe('Input Component', () => {
 
 ### Modal Component Pattern
 
+Check focus when the dialog opens, at both ends of the tab order, and
+when the dialog closes. One Tab only tests the first move. For a
+dialog with several controls, check that Tab wraps from last to first
+and Shift+Tab from first to last.
+
+This example assumes a controlled `Modal`: the parent sets `is_open`,
+Escape calls `onclose`, and the dialog initially focuses itself. Its
+only control is named `Close modal`. Adapt those props, names and
+focus targets to your component. The overflow test applies only if
+your modal locks scrolling with an inline body style.
+
+In Vitest Browser Mode, use `toHaveFocus()`. Playwright Test uses
+`toBeFocused()`.
+
 ```typescript
-describe('Modal Component', () => {
-	it('should handle focus management', async () => {
-		await render(Modal, { open: true, children: 'Modal content' });
+import { expect, test, vi } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import { render } from 'vitest-browser-svelte';
+import Modal from './modal.svelte';
 
-		const modal = page.getByRole('dialog');
-		await expect.element(modal).toBeInTheDocument();
-
-		// Test focus trap
-		await userEvent.keyboard('{Tab}');
-		const close_button = page.getByRole('button', { name: 'Close' });
-		await expect.element(close_button).toBeFocused();
+test('keeps forward and reverse Tab on the only control', async () => {
+	await render(Modal, { is_open: true, title: 'Settings' });
+	const dialog = page.getByRole('dialog', { name: 'Settings' });
+	const close_button = dialog.getByRole('button', {
+		name: 'Close modal',
 	});
 
-	it('should close on escape key', async () => {
-		const close_handler = vi.fn();
-		await render(Modal, { open: true, onclose: close_handler });
+	await expect.element(dialog).toHaveFocus();
+	for (const keys of ['{Tab}', '{Tab}', '{Shift>}{Tab}{/Shift}']) {
+		await userEvent.keyboard(keys);
+		await expect.element(close_button).toHaveFocus();
+	}
+});
 
-		await userEvent.keyboard('{Escape}');
-		expect(close_handler).toHaveBeenCalledOnce();
-	});
+test('Escape requests closure but the parent controls visibility', async () => {
+	const onclose = vi.fn();
+	const view = await render(Modal, { is_open: true, onclose });
+	const dialog = page.getByRole('dialog');
 
-	it('should prevent background scroll when open', async () => {
-		await render(Modal, { open: true });
+	await userEvent.keyboard('{Escape}');
+	expect(onclose).toHaveBeenCalledOnce();
+	await expect.element(dialog).toBeVisible();
+	await view.rerender({ is_open: false });
+	await expect.element(dialog).not.toBeInTheDocument();
+});
 
-		const body = page.locator('body');
-		await expect.element(body).toHaveClass('modal-open');
-	});
+test('restores body overflow when closed', async () => {
+	const previous = document.body.style.overflow;
+	const view = await render(Modal, { is_open: true });
+	await expect
+		.element(document.body)
+		.toHaveStyle({ overflow: 'hidden' });
+	await view.rerender({ is_open: false });
+	expect(document.body.style.overflow).toBe(previous);
 });
 ```
+
+To test focus restoration, render the parent with its trigger and
+other focusable content. Open the dialog with the keyboard, press
+Escape and check that focus returns to the trigger. Try it in the
+[interactive example](/components#modal) or see the
+[WAI-ARIA modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
 
 ### Dropdown/Select Component Pattern
 
@@ -390,23 +414,19 @@ describe('User Dashboard', () => {
 
 ### Essential Patterns Checklist
 
-- ✅ Use `page.getBy*()` locators - never containers
-- ✅ Always await locator assertions: `await expect.element()`
-- ✅ Use `.first()`, `.nth()`, `.last()` for multiple elements
-- ✅ Use `force: true` for animations:
-  `await element.click({ force: true })`
-- ✅ Use snake_case for variables/functions, kebab-case for files
-- ✅ Handle role confusion: `textbox` not `input`, check actual `role`
-  attributes
+- Locate controls by role and accessible name.
+- Exercise the component with the keyboard as well as the pointer.
+- Check both the callback and the visible result when a parent
+  controls state.
+- For more examples, see the
+  [testing checklist](./testing-patterns#essential-patterns-checklist).
 
 ### Common Fixes
 
-- **"strict mode violation"**: Use `.first()`, `.nth()`, `.last()`
-- **Role confusion**: Links with `role="button"` are buttons, use
-  `getByRole('button')`
-- **Input elements**: Use `getByRole('textbox')`, not
-  `getByRole('input')`
-- **Animation issues**: Use `force: true` for click events
+- If several controls have the same name, narrow the search to the
+  relevant dialog or form before choosing by position.
+- If a keyboard test fails, check which element has focus before
+  sending the next key.
 
 ### Anti-Patterns to Avoid
 

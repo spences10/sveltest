@@ -307,10 +307,10 @@ describe('Search Input Performance', () => {
 - ✅ Use `.first()`, `.nth()`, `.last()` for multiple elements
 - ✅ Use `untrack()` for `$derived`:
   `expect(untrack(() => derived_value))`
-- ✅ Use `force: true` for animations:
-  `await element.click({ force: true })`
+- ✅ Let the browser provider wait for the control to become
+  actionable
 - ✅ Test form validation lifecycle: initial (valid) → validate → fix
-- ✅ Use snake_case for variables/functions, kebab-case for files
+- ✅ Match your project's naming conventions
 - ✅ Handle role confusion: `textbox` not `input`, check actual `role`
   attributes
 
@@ -323,7 +323,8 @@ describe('Search Input Performance', () => {
   `getByRole('input')`
 - **Form hangs**: Don't click SvelteKit form submits - test state
   directly
-- **Animation issues**: Use `force: true` for click events
+- _Animation issues_: Check what blocks the click before bypassing
+  actionability checks
 
 ### Anti-Patterns to Avoid
 

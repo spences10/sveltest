@@ -10,7 +10,7 @@ plan comprehensively:
 ```typescript
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 
 describe('TodoManager Component', () => {
 	describe('Initial Rendering', () => {
@@ -431,10 +431,10 @@ it('should respond to user interactions', async () => {
 	await render(Button, { onclick: click_handler });
 
 	const button = page.getByRole('button');
-	await button.click();
-
+	await userEvent.keyboard('{Tab}');
+	await expect.element(button).toHaveFocus();
+	await userEvent.keyboard('{Enter}');
 	expect(click_handler).toHaveBeenCalledOnce();
-	await expect.element(button).toBeFocused();
 });
 ```
 
@@ -526,14 +526,12 @@ describe('Accessibility Best Practices', () => {
 	});
 
 	it('should test ARIA properties and roles', async () => {
-		await render(Modal, { open: true, title: 'Settings' });
+		await render(Modal, { is_open: true, title: 'Settings' });
 
-		const modal = page.getByRole('dialog');
+		const modal = page.getByRole('dialog', { name: 'Settings' });
 		await expect.element(modal).toHaveAttribute('aria-labelledby');
 		await expect.element(modal).toHaveAttribute('aria-modal', 'true');
-
-		const title = page.getByRole('heading', { level: 2 });
-		await expect.element(title).toHaveText('Settings');
+		await expect.element(modal).toHaveFocus();
 	});
 
 	it('should test keyboard navigation', async () => {
@@ -543,12 +541,12 @@ describe('Accessibility Best Practices', () => {
 		await first_tab.element().focus();
 
 		// Test arrow key navigation
-		await page.keyboard.press('ArrowRight');
+		await userEvent.keyboard('{ArrowRight}');
 		const second_tab = page.getByRole('tab').nth(1);
-		await expect.element(second_tab).toBeFocused();
+		await expect.element(second_tab).toHaveFocus();
 
 		// Test Enter key activation
-		await page.keyboard.press('Enter');
+		await userEvent.keyboard('{Enter}');
 		await expect
 			.element(second_tab)
 			.toHaveAttribute('aria-selected', 'true');
@@ -736,9 +734,9 @@ describe('Animation and Performance', () => {
 
 		const modal = page.getByRole('dialog');
 
-		// ✅ Use force: true for elements that may be animating
-		const close_button = page.getByRole('button', { name: 'Close' });
-		await close_button.click({ force: true });
+		// Let the browser provider wait until the button is actionable.
+		const close_button = modal.getByRole('button', { name: 'Close' });
+		await close_button.click();
 
 		// Wait for animation to complete
 		await expect.element(modal).not.toBeInTheDocument();
@@ -802,15 +800,13 @@ describe('SSR Testing', () => {
 
 ### Essential Patterns ✅
 
-- Use `describe` and `it` (not `test`) for consistency with Vitest
-  docs
-- Use `it.skip` for planned tests, not strict 100% coverage
+- Use `it` or `test` consistently; Vitest supports both
 - Always use locators (`page.getBy*()`) - never containers
 - Always await locator assertions: `await expect.element()`
 - Use `untrack()` for Svelte 5 `$derived` values
 - Use `.first()`, `.nth()`, `.last()` for multiple elements
-- Use `force: true` for animations:
-  `await element.click({ force: true })`
+- Let the browser provider check that a control is actionable before
+  clicking
 - Prefer semantic queries over test IDs
 - Test user value, not implementation details
 - Use real `FormData`/`Request` objects in server tests
@@ -828,7 +824,6 @@ describe('SSR Testing', () => {
 
 ### Code Style Requirements
 
-- Use `snake_case` for variables and functions
-- Use `kebab-case` for file names
-- Prefer arrow functions where possible
-- Keep interfaces in TitleCase
+Svelte and Vitest don't require `snake_case` variables or `kebab-case`
+filenames. Follow your project's conventions and make sure test files
+match the patterns in your Vitest configuration.

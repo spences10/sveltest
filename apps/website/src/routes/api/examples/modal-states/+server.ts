@@ -47,7 +47,8 @@ const modal_interactions: ModalInteraction[] = [
 	{
 		interaction: 'Close button click',
 		trigger: 'await close_button.click()',
-		expected_behavior: 'Modal closes, onclose event fired',
+		expected_behavior:
+			'Calls onclose; the parent sets is_open to false',
 		test_pattern: 'Event handler testing with callback',
 	},
 	{
@@ -55,13 +56,13 @@ const modal_interactions: ModalInteraction[] = [
 		trigger:
 			'await modal_container.click({ position: { x: 10, y: 10 } })',
 		expected_behavior:
-			'Modal closes when close_on_backdrop_click=true',
+			'Calls onclose when close_on_backdrop_click is true',
 		test_pattern: 'Click position testing',
 	},
 	{
 		interaction: 'Escape key press',
 		trigger: "await userEvent.keyboard('{Escape}')",
-		expected_behavior: 'Modal closes when close_on_escape=true',
+		expected_behavior: 'Calls onclose when close_on_escape is true',
 		test_pattern: 'Keyboard event testing with userEvent',
 	},
 ];
@@ -88,8 +89,8 @@ const test_scenarios = {
 	accessibility: [
 		{
 			pattern: 'ARIA role',
-			attribute: 'role="dialog"',
-			test: 'toHaveAttribute("role", "dialog")',
+			attribute: 'Implicit dialog role on <dialog>',
+			test: 'toHaveRole("dialog")',
 		},
 		{
 			pattern: 'ARIA labelledby',
@@ -98,7 +99,7 @@ const test_scenarios = {
 		},
 		{
 			pattern: 'Focus management',
-			test: 'Modal can receive focus for keyboard interactions',
+			test: 'The dialog receives focus on open. Tab and Shift+Tab stay on the close button, or on the dialog if the button is hidden.',
 		},
 	],
 	edge_cases: [
@@ -116,7 +117,7 @@ const test_scenarios = {
 		{
 			scenario: 'Minimal props',
 			props: { is_open: true },
-			description: 'Test with only required props',
+			description: 'Open with the default settings',
 		},
 	],
 };

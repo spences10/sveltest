@@ -340,7 +340,7 @@ Following Vitest Browser best practices:
 2. **Labels** (good for forms):
 
    ```typescript
-   page.getByLabel('Email address');
+   page.getByLabelText('Email address');
    ```
 
 3. **Text content** (good for unique text):
@@ -377,7 +377,7 @@ page.getByRole('link', { name: 'Home' }).last();
 it('should handle form input', async () => {
 	await render(MyInput, { label: 'Email', type: 'email' });
 
-	const input = page.getByLabel('Email');
+	const input = page.getByLabelText('Email');
 	await input.fill('user@example.com');
 
 	await expect.element(input).toHaveValue('user@example.com');
@@ -488,19 +488,20 @@ describe('Mock Verification', () => {
 ### The Accessibility Test Pattern
 
 ```typescript
-it('should be accessible', async () => {
+import { expect, test } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import { render } from 'vitest-browser-svelte';
+import { createRawSnippet } from 'svelte';
+import Button from './button.svelte';
+
+test('Tab reaches the button named by its text', async () => {
 	const children = createRawSnippet(() => ({
 		render: () => `<span>Submit</span>`,
 	}));
-
-	await render(MyComponent, { children });
-
+	await render(Button, { children });
 	const button = page.getByRole('button', { name: 'Submit' });
-	await expect.element(button).toHaveAttribute('aria-label');
-
-	// Test keyboard navigation
-	await page.keyboard.press('Tab');
-	await expect.element(button).toBeFocused();
+	await userEvent.keyboard('{Tab}');
+	await expect.element(button).toHaveFocus();
 });
 ```
 

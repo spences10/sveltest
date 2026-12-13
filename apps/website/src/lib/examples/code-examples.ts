@@ -303,24 +303,22 @@ export const component_examples = {
 <Calculator on:calculate={handle_calculation} />
 <p>Result: {result}</p>`,
 
-	modal_props: `<script>
+	modal_props: `<script lang="ts">
   import Modal from './modal.svelte';
-  
-  let show_modal = false;
+
+  let modal_open = $state(false);
 </script>
 
-<button onclick={() => show_modal = true}>
+<button type="button" onclick={() => modal_open = true}>
   Open Modal
 </button>
 
-<Modal bind:show={show_modal}>
-  <h2 slot="title">Confirmation</h2>
-  <p>Are you sure you want to continue?</p>
-  <div slot="actions">
-    <button onclick={() => show_modal = false}>Cancel</button>
-    <button onclick={() => show_modal = false}>Confirm</button>
-  </div>
-</Modal>`,
+<Modal
+  is_open={modal_open}
+  title="Example Modal"
+  content_text="Press Escape or use the close button."
+  onclose={() => modal_open = false}
+/>`,
 
 	card_usage: `<script>
   import Card from './card.svelte';

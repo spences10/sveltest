@@ -398,38 +398,46 @@ test.describe('Accessibility Tests', () => {
 		});
 	});
 
+	for (const width of [1280, 390]) {
+		test(`modal confines focus and returns it to the trigger at ${width}px`, async ({
+			page,
+		}) => {
+			await page.setViewportSize({ width, height: 800 });
+			await page.goto('/components#modal');
+			await expect(page.locator(':root')).toHaveAttribute('hydrated');
+			const trigger = page.getByRole('button', {
+				name: 'Open Modal',
+			});
+			const dialog = page.getByRole('dialog', {
+				name: 'Example Modal',
+			});
+			const close_button = dialog.getByRole('button', {
+				name: 'Close modal',
+			});
+
+			await trigger.press('Enter');
+			await expect(dialog).toBeFocused();
+			for (const key of ['Tab', 'Tab', 'Shift+Tab']) {
+				await page.keyboard.press(key);
+				await expect(close_button).toBeFocused();
+			}
+			await page.keyboard.press('Escape');
+			await expect(dialog).not.toBeAttached();
+			await expect(trigger).toBeFocused();
+
+			await trigger.press('Enter');
+			await expect(dialog).toBeFocused();
+			await page.keyboard.press('Shift+Tab');
+			await expect(close_button).toBeFocused();
+			await close_button.click();
+			await expect(dialog).not.toBeAttached();
+			await expect(trigger).toBeFocused();
+		});
+	}
+
 	test('should handle focus management', async ({ page }) => {
 		await test.step('Navigate to homepage', async () => {
 			await page.goto('/');
-		});
-
-		await test.step('Test focus trapping in modals', async () => {
-			// Look for modal triggers
-			const modalTriggers = page.locator(
-				'[data-testid*="modal"], button:has-text("modal"), button:has-text("open"), button:has-text("show")',
-			);
-			const triggerCount = await modalTriggers.count();
-
-			if (triggerCount > 0) {
-				const firstTrigger = modalTriggers.first();
-				if (await firstTrigger.isVisible()) {
-					await firstTrigger.click();
-
-					// Check if modal opened
-					const modal = page.locator(
-						'[role="dialog"], .modal, [aria-modal="true"]',
-					);
-					if ((await modal.count()) > 0) {
-						// Focus should be trapped in modal
-						await page.keyboard.press('Tab');
-
-						// Focused element should be within modal
-						const isInModal =
-							(await modal.locator(':focus').count()) > 0;
-						expect(isInModal).toBeTruthy();
-					}
-				}
-			}
 		});
 
 		await test.step('Test skip links', async () => {

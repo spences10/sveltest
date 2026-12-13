@@ -11,7 +11,7 @@ Alignment Strategy** for reliable full-stack testing.
 ```typescript
 import { describe, expect, test, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
-import { page } from 'vitest/browser';
+import { page, userEvent } from 'vitest/browser';
 ```
 
 ### Svelte 5 Runes & SSR
@@ -61,13 +61,9 @@ page.getByRole('navigation');
 
 ```typescript
 // ✅ Labels - best for forms
-page.getByLabel('Email address');
-page.getByLabel('Password');
-page.getByLabel(/phone/i);
-
-// ✅ Placeholders - when no label
-page.getByPlaceholder('Enter your email');
-page.getByPlaceholder(/search/i);
+page.getByLabelText('Email address');
+page.getByLabelText('Password');
+page.getByLabelText(/phone/i);
 ```
 
 ### Content Queries
@@ -103,7 +99,7 @@ page.getByRole('button').last();
 page.getByRole('button').filter({ hasText: 'Delete' });
 
 // ✅ Chain for context
-page.getByRole('dialog').getByRole('button', { name: 'Close' });
+page.getByRole('dialog').getByRole('button', { name: 'Close modal' });
 ```
 
 ## 🔍 Assertions (Always Await)
@@ -114,8 +110,8 @@ page.getByRole('dialog').getByRole('button', { name: 'Close' });
 // ✅ Always await element assertions
 await expect.element(page.getByText('Success')).toBeInTheDocument();
 await expect.element(page.getByRole('button')).toBeVisible();
-await expect.element(page.getByTestId('error')).toBeHidden();
-await expect.element(page.getByRole('dialog')).toBeAttached();
+await expect.element(page.getByTestId('error')).not.toBeVisible();
+await expect.element(page.getByRole('dialog')).toBeInTheDocument();
 ```
 
 ### Element States
@@ -125,15 +121,19 @@ await expect.element(page.getByRole('dialog')).toBeAttached();
 await expect.element(page.getByRole('button')).toBeEnabled();
 await expect.element(page.getByRole('button')).toBeDisabled();
 await expect.element(page.getByRole('checkbox')).toBeChecked();
-await expect.element(page.getByRole('textbox')).toBeFocused();
+await expect.element(page.getByRole('textbox')).toHaveFocus();
 ```
 
 ### Content & Attributes
 
 ```typescript
 // ✅ Text content
-await expect.element(page.getByRole('heading')).toHaveText('Welcome');
-await expect.element(page.getByTestId('counter')).toContainText('5');
+await expect
+	.element(page.getByRole('heading'))
+	.toHaveTextContent('Welcome');
+await expect
+	.element(page.getByTestId('counter'))
+	.toHaveTextContent('5');
 
 // ✅ Form values
 await expect
@@ -152,16 +152,8 @@ await expect
 ### Count Assertions
 
 ```typescript
-// ✅ Exact count
-await expect.element(page.getByRole('listitem')).toHaveCount(3);
-
-// ✅ Range counts
-await expect
-	.element(page.getByRole('button'))
-	.toHaveCount({ min: 1 });
-await expect
-	.element(page.getByRole('button'))
-	.toHaveCount({ max: 5 });
+const items = page.getByRole('listitem');
+await expect.poll(() => items.elements().length).toBe(3);
 ```
 
 ## 🖱️ User Interactions
@@ -171,9 +163,6 @@ await expect
 ```typescript
 // ✅ Simple click
 await page.getByRole('button', { name: 'Submit' }).click();
-
-// ✅ Force click (bypass animations)
-await page.getByRole('button').click({ force: true });
 
 // ✅ Advanced click options
 await page.getByRole('button').click({
@@ -210,20 +199,14 @@ await page
 ### Keyboard Interactions
 
 ```typescript
-// ✅ Key presses
-await page.keyboard.press('Enter');
-await page.keyboard.press('Escape');
-await page.keyboard.press('Tab');
+// Vitest Browser sends keys to the focused element.
+await userEvent.keyboard('{Tab}');
+await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+await userEvent.keyboard('{Escape}');
 
-// ✅ Key combinations
-await page.keyboard.press('Control+A');
-await page.keyboard.press('Shift+Tab');
-
-// ✅ Type text
-await page.keyboard.type('Hello World');
-
-// ✅ Element-specific keyboard
-await page.getByRole('textbox').press('Enter');
+const input = page.getByRole('textbox');
+await input.click();
+await userEvent.keyboard('Hello World{Enter}');
 ```
 
 ## 🎭 Component Rendering
@@ -231,41 +214,35 @@ await page.getByRole('textbox').press('Enter');
 ### Basic Rendering
 
 ```typescript
-// ✅ Simple component with snake_case props
 await render(Button, {
 	variant: 'primary',
-	is_disabled: false,
-	click_handler: vi.fn(),
+	disabled: false,
+	onclick: vi.fn(),
 });
 
-// ✅ Form component with validation
 await render(Input, {
-	input_type: 'email',
-	label_text: 'Email',
-	current_value: 'test@example.com',
-	error_message: 'Invalid email',
-	is_required: true,
+	type: 'email',
+	label: 'Email',
+	value: 'not-an-email',
+	error: 'Invalid email',
+	required: true,
 });
 ```
 
 ### Advanced Rendering
 
 ```typescript
-// ✅ Event handlers with snake_case
-const handle_click = vi.fn();
-const handle_submit = vi.fn();
-
-await render(Button, {
-	onclick: handle_click,
-	onsubmit: handle_submit,
-	children: 'Click me',
-});
-
-// ✅ Svelte 5 snippets (limited support)
+// Match the component's props: a snippet for Button, text for Modal.
 const children = createRawSnippet(() => ({
-	render: () => `<span>Custom content</span>`, // Must return HTML
+	render: () => `<span>Click me</span>`,
 }));
-await render(Modal, { children });
+await render(Button, { onclick: vi.fn(), children });
+await render(Modal, {
+	is_open: true,
+	title: 'Settings',
+	content_text: 'Your preferences are saved.',
+	onclose: vi.fn(),
+});
 
 // ✅ Component with context
 await render(
@@ -695,14 +672,14 @@ await expect.element(page.getByText('Required')).toBeInTheDocument();
 
 ### Essential Patterns
 
-- ✅ Use `page.getBy*()` locators - never containers
-- ✅ Always `await expect.element()` for assertions
-- ✅ Use `.first()`, `.nth()`, `.last()` for multiple elements
-- ✅ Use `untrack()` for `$derived` values
-- ✅ Use `force: true` for animations
-- ✅ Use snake_case for variables/functions
-- ✅ Test form validation lifecycle
-- ✅ Handle strict mode violations properly
+- `await render(Component, props)` mounts a Svelte component in the
+  browser.
+- `await userEvent.keyboard('{Tab}')` moves focus according to the tab
+  order.
+- `await expect.element(control).toHaveFocus()` checks the result.
+- See the
+  [testing checklist](./testing-patterns#essential-patterns-checklist)
+  for broader guidance.
 
 ### Common Fixes
 

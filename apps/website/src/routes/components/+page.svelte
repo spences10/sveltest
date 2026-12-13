@@ -53,7 +53,7 @@
 			id: 'modal',
 			name: 'Modal',
 			description:
-				'Accessible modal with focus management and keyboard navigation',
+				'Modal with keyboard navigation and focus restoration',
 			icon: Eye,
 			color: 'secondary',
 			features: [
@@ -178,7 +178,7 @@
 		</div>
 
 		<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-			{#each components as component}
+			{#each components as component (component.id)}
 				<div
 					class="flex flex-col rounded-xl border border-base-300/50 bg-base-200/30 p-6 transition-all hover:shadow-lg"
 				>
@@ -200,7 +200,7 @@
 					<div class="mb-4 grow">
 						<h4 class="mb-2 text-sm font-medium">Key Features:</h4>
 						<ul class="space-y-1">
-							{#each component.features.slice(0, 3) as feature}
+							{#each component.features.slice(0, 3) as feature (feature)}
 								<li class="flex items-center gap-2 text-xs">
 									<div
 										class="h-1.5 w-1.5 rounded-full bg-success"
@@ -312,8 +312,8 @@
 					<h2 class="text-4xl font-bold">Modal</h2>
 				</div>
 				<p class="mx-auto max-w-2xl text-lg text-base-content/70">
-					Accessible modal component with focus management, keyboard
-					navigation, and customizable sizes.
+					Open the modal and try Tab and Shift+Tab. Both stay on the
+					close button. Press Escape to return focus to Open Modal.
 				</p>
 			</div>
 
@@ -401,7 +401,7 @@
 						<h3 class="mb-3 text-xl font-semibold">Props</h3>
 						<CodeBlock
 							code={component_examples.modal_props}
-							lang="typescript"
+							lang="svelte"
 						/>
 					</div>
 				</div>

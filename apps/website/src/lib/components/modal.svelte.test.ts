@@ -1,6 +1,6 @@
-import { describe, expect, test } from 'vite-plus/test';
-import { render } from 'vitest-browser-svelte';
+import { describe, expect, test, vi } from 'vite-plus/test';
 import { page, userEvent } from 'vite-plus/test/browser';
+import { render } from 'vitest-browser-svelte';
 import Modal from './modal.svelte';
 
 describe('Modal Component', () => {
@@ -187,22 +187,28 @@ describe('Modal Component', () => {
 			expect(is_closed).toBe(true);
 		});
 
-		test('should handle escape key when close_on_escape is true', async () => {
-			let is_closed = false;
+		test('Escape requests closure but the parent controls visibility', async () => {
+			const onclose = vi.fn();
+			const view = await render(Modal, { is_open: true, onclose });
+			const dialog = page.getByRole('dialog');
 
+			await userEvent.keyboard('{Escape}');
+			expect(onclose).toHaveBeenCalledOnce();
+			await expect.element(dialog).toBeVisible();
+			await view.rerender({ is_open: false });
+			await expect.element(dialog).not.toBeInTheDocument();
+		});
+
+		test('disabling Escape prevents native dismissal', async () => {
+			const onclose = vi.fn();
 			await render(Modal, {
 				is_open: true,
-				title: 'Test Modal',
-				close_on_escape: true,
-				onclose: () => {
-					is_closed = true;
-				},
+				close_on_escape: false,
+				onclose,
 			});
-
-			// Use userEvent.keyboard instead of page.keyboard.press
 			await userEvent.keyboard('{Escape}');
-
-			expect(is_closed).toBe(true);
+			expect(onclose).not.toHaveBeenCalled();
+			await expect.element(page.getByRole('dialog')).toBeVisible();
 		});
 	});
 
@@ -213,9 +219,15 @@ describe('Modal Component', () => {
 				title: 'Accessible Modal',
 			});
 
-			const modal = page.getByTestId('modal');
-			await expect.element(modal).toHaveAttribute('role', 'dialog');
+			const modal = page.getByRole('dialog', {
+				name: 'Accessible Modal',
+			});
+			await expect.element(modal).toHaveRole('dialog');
+			await expect
+				.element(modal)
+				.toHaveAttribute('aria-modal', 'true');
 			await expect.element(modal).toHaveAttribute('aria-labelledby');
+			expect(modal.element().matches(':modal')).toBe(true);
 		});
 
 		test('should not have aria-labelledby when no title', async () => {
@@ -223,22 +235,60 @@ describe('Modal Component', () => {
 				is_open: true,
 			});
 
-			const modal = page.getByTestId('modal');
+			const modal = page.getByRole('dialog', { name: 'Modal' });
 			await expect
 				.element(modal)
 				.not.toHaveAttribute('aria-labelledby');
 		});
 
-		test('should be focusable', async () => {
-			await render(Modal, {
-				is_open: true,
-				title: 'Focusable Modal',
+		test('keeps forward and reverse Tab on the only control', async () => {
+			await render(Modal, { is_open: true, title: 'Settings' });
+			const dialog = page.getByRole('dialog', { name: 'Settings' });
+			const close_button = dialog.getByRole('button', {
+				name: 'Close modal',
 			});
 
-			const modal = page.getByTestId('modal');
-			// Test that we can interact with the modal instead of focus state
-			await modal.click();
-			await expect.element(modal).toBeInTheDocument();
+			await expect.element(dialog).toHaveFocus();
+			for (const keys of [
+				'{Tab}',
+				'{Tab}',
+				'{Shift>}{Tab}{/Shift}',
+			]) {
+				await userEvent.keyboard(keys);
+				await expect.element(close_button).toHaveFocus();
+			}
+		});
+
+		test('keeps focus on the dialog when there is no close button', async () => {
+			await render(Modal, {
+				is_open: true,
+				show_close_button: false,
+			});
+			const dialog = page.getByRole('dialog');
+			for (const keys of ['{Tab}', '{Shift>}{Tab}{/Shift}']) {
+				await userEvent.keyboard(keys);
+				await expect.element(dialog).toHaveFocus();
+			}
+		});
+
+		test('restores the previous body overflow on close and unmount', async () => {
+			const original = document.body.style.overflow;
+			try {
+				document.body.style.overflow = 'scroll';
+				const view = await render(Modal, { is_open: false });
+				expect(document.body.style.overflow).toBe('scroll');
+				await view.rerender({ is_open: true });
+				await expect
+					.element(document.body)
+					.toHaveStyle({ overflow: 'hidden' });
+				await view.rerender({ is_open: false });
+				expect(document.body.style.overflow).toBe('scroll');
+				await view.rerender({ is_open: true });
+				await view.unmount();
+				expect(document.body.style.overflow).toBe('scroll');
+			} finally {
+				document.body.style.overflow = original;
+			}
 		});
 	});
 

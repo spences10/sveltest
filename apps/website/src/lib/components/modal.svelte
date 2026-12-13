@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { X } from '#lib/icons/index.js';
+	import { untrack } from 'svelte';
 
 	interface Props {
 		is_open?: boolean;
@@ -8,7 +9,7 @@
 		close_on_backdrop_click?: boolean;
 		close_on_escape?: boolean;
 		show_close_button?: boolean;
-		content_text?: string; // Workaround for snippet limitation
+		content_text?: string;
 		onclose?: () => void;
 		onopen?: () => void;
 		onbackdrop_click?: (event: MouseEvent) => void;
@@ -30,78 +31,51 @@
 		...rest_props
 	}: Props = $props();
 
-	let modal_element = $state<HTMLDivElement>();
-	let previous_focus: HTMLElement | null = null;
+	const title_id = $props.id();
 
-	// Handle escape key
-	function handle_keydown(event: KeyboardEvent) {
-		if (event.key === 'Escape' && close_on_escape && is_open) {
+	function open_dialog(dialog: HTMLDialogElement) {
+		const previous_focus = document.activeElement;
+		const previous_overflow = document.body.style.overflow;
+		dialog.showModal();
+		dialog.focus();
+		document.body.style.overflow = 'hidden';
+		untrack(() => onopen?.());
+
+		return () => {
+			dialog.close();
+			document.body.style.overflow = previous_overflow;
+			if (previous_focus instanceof HTMLElement)
+				previous_focus.focus();
+		};
+	}
+
+	function handle_keydown(
+		event: KeyboardEvent & { currentTarget: HTMLDialogElement },
+	) {
+		if (event.key === 'Tab') {
+			// This text-only dialog has at most one control, in either direction.
 			event.preventDefault();
-			close_modal();
-			onescape_key?.(event);
+			const dialog = event.currentTarget;
+			(dialog.querySelector('button') ?? dialog).focus();
+		} else if (event.key === 'Escape') {
+			// The parent controls is_open, not the browser's default dismissal.
+			event.preventDefault();
+			if (close_on_escape) {
+				onclose?.();
+				onescape_key?.(event);
+			}
 		}
 	}
 
-	// Handle backdrop click
 	function handle_backdrop_click(event: MouseEvent) {
 		if (
 			event.target === event.currentTarget &&
 			close_on_backdrop_click
 		) {
-			close_modal();
+			onclose?.();
 			onbackdrop_click?.(event);
 		}
 	}
-
-	// Close modal function
-	function close_modal() {
-		onclose?.();
-	}
-
-	// Focus management
-	function manage_focus() {
-		if (is_open) {
-			previous_focus = document.activeElement as HTMLElement;
-			// Focus the modal container
-			modal_element?.focus();
-			onopen?.();
-		} else if (previous_focus) {
-			previous_focus.focus();
-			previous_focus = null;
-		}
-	}
-
-	// Watch for is_open changes
-	$effect(() => {
-		if (typeof window !== 'undefined') {
-			manage_focus();
-		}
-	});
-
-	// Prevent body scroll when modal is open
-	$effect(() => {
-		if (typeof window !== 'undefined') {
-			if (is_open) {
-				document.body.style.overflow = 'hidden';
-			} else {
-				document.body.style.overflow = '';
-			}
-		}
-
-		// Cleanup on unmount
-		return () => {
-			if (typeof window !== 'undefined') {
-				document.body.style.overflow = '';
-			}
-		};
-	});
-
-	// CSS classes
-	const backdrop_classes =
-		'fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity z-50';
-	const container_classes = 'fixed inset-0 z-50 overflow-y-auto';
-	const wrapper_classes =
-		'flex min-h-full items-end justify-center p-4 text-center sm:items-center sm:p-0';
 
 	const size_classes = {
 		sm: 'sm:max-w-sm',
@@ -109,86 +83,73 @@
 		lg: 'sm:max-w-2xl',
 		xl: 'sm:max-w-4xl',
 	};
-
-	const modal_classes = $derived.by(() =>
-		[
-			'relative transform overflow-hidden rounded-lg bg-white text-left shadow-xl transition-all',
-			'sm:my-8 sm:w-full',
-			size_classes[size],
-		].join(' '),
-	);
-
-	const header_classes = 'bg-white px-4 pb-4 pt-5 sm:p-6 sm:pb-4';
-	const title_classes = 'text-lg font-medium leading-6 text-gray-900';
-	const content_classes = 'bg-white px-4 pb-4 pt-5 sm:p-6';
-	const close_button_classes =
-		'absolute right-0 top-0 hidden pr-4 pt-4 sm:block';
-	const close_icon_classes =
-		'h-6 w-6 text-gray-400 hover:text-gray-500 cursor-pointer';
 </script>
 
-<svelte:window onkeydown={handle_keydown} />
-
 {#if is_open}
-	<!-- Backdrop -->
-	<div class={backdrop_classes} data-testid="modal-backdrop"></div>
-
-	<!-- Modal container -->
-	<div
-		class={container_classes}
-		data-testid="modal-container"
-		onclick={handle_backdrop_click}
-		role="presentation"
-		onkeydown={(e) => {
-			if (e.key === 'Enter' || e.key === ' ') {
-				handle_backdrop_click(e as any);
-			}
+	<dialog
+		{@attach open_dialog}
+		class="fixed inset-0 m-0 h-full max-h-none w-full max-w-none overflow-y-auto border-0 bg-transparent p-0 backdrop:bg-transparent"
+		aria-modal="true"
+		aria-labelledby={title ? title_id : undefined}
+		aria-label={title ? undefined : 'Modal'}
+		onkeydown={handle_keydown}
+		oncancel={(event) => {
+			event.preventDefault();
+			if (close_on_escape) onclose?.();
 		}}
+		{...rest_props}
 	>
-		<div class={wrapper_classes}>
-			<!-- Modal content -->
+		<div
+			class="fixed inset-0 z-50 bg-gray-500 opacity-75"
+			data-testid="modal-backdrop"
+		></div>
+		<div
+			class="relative z-50 flex min-h-full items-end justify-center p-4 sm:items-center sm:p-0"
+			data-testid="modal-container"
+			onclick={handle_backdrop_click}
+			role="presentation"
+		>
 			<div
-				bind:this={modal_element}
-				class={modal_classes}
+				class={[
+					'relative min-h-14 w-full overflow-hidden rounded-lg bg-white pb-5 text-left shadow-xl sm:my-8',
+					size_classes[size],
+				]}
 				data-testid="modal"
-				role="dialog"
-				aria-modal="true"
-				aria-labelledby={title ? 'modal-title' : undefined}
-				tabindex="-1"
-				{...rest_props}
 			>
 				{#if show_close_button}
-					<div class={close_button_classes}>
-						<button
-							type="button"
-							class={close_icon_classes}
-							onclick={close_modal}
-							data-testid="modal-close-button"
-							aria-label="Close modal"
-						>
-							<X />
-						</button>
-					</div>
+					<button
+						type="button"
+						class="absolute top-2 right-2 cursor-pointer p-2 text-gray-600 hover:text-gray-900"
+						onclick={() => onclose?.()}
+						data-testid="modal-close-button"
+						aria-label="Close modal"
+					>
+						<X />
+					</button>
 				{/if}
 
 				{#if title}
-					<div class={header_classes}>
-						<h3
-							id="modal-title"
-							class={title_classes}
-							data-testid="modal-title"
-						>
-							{title}
-						</h3>
-					</div>
+					<h3
+						id={title_id}
+						class="pt-5 pr-14 pl-4 text-lg leading-6 font-medium text-gray-900 sm:pl-6"
+						data-testid="modal-title"
+					>
+						{title}
+					</h3>
 				{/if}
 
 				{#if content_text}
-					<div class={content_classes} data-testid="modal-content">
-						<p class="text-sm text-gray-500">{content_text}</p>
-					</div>
+					<p
+						class={[
+							'px-4 pt-5 text-sm text-gray-600 sm:px-6',
+							!title && show_close_button && 'pr-14 sm:pr-14',
+						]}
+						data-testid="modal-content"
+					>
+						{content_text}
+					</p>
 				{/if}
 			</div>
 		</div>
-	</div>
+	</dialog>
 {/if}
