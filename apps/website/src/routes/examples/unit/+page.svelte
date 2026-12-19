@@ -30,8 +30,9 @@
 				class="mb-6 inline-flex items-center gap-2 rounded-full bg-info/10 px-4 py-2"
 			>
 				<Calculator class_names="text-info h-4 w-4" />
-				<span class="text-sm font-medium text-info">Unit Testing</span
-				>
+				<span class="text-sm font-medium text-info">
+					Unit Testing
+				</span>
 			</div>
 			<h1
 				class="mb-4 bg-linear-to-r from-info via-primary to-secondary bg-clip-text text-6xl leading-normal font-black text-transparent"

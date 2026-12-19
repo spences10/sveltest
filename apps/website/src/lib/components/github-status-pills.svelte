@@ -45,7 +45,8 @@
 {:else if github_status.loading}
 	<div class="flex items-center justify-center gap-2">
 		<span class="loading loading-sm loading-spinner"></span>
-		<span class="text-sm text-base-content/60">Loading status...</span
-		>
+		<span class="text-sm text-base-content/60">
+			Loading status...
+		</span>
 	</div>
 {/if}

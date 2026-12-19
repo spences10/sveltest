@@ -48,10 +48,10 @@
 					>
 						A modern, feature-rich todo application with local storage
 						<br />
-						<span class="text-lg text-base-content/60"
-							>Perfect for testing user interactions and data
-							persistence</span
-						>
+						<span class="text-lg text-base-content/60">
+							Perfect for testing user interactions and data
+							persistence
+						</span>
 					</p>
 
 					<!-- Feature highlights -->
@@ -60,33 +60,33 @@
 							class="flex flex-col items-center gap-2 rounded-xl bg-base-100/60 p-4 backdrop-blur-sm"
 						>
 							<CheckCircle class_names="text-success h-8 w-8" />
-							<span class="text-sm font-medium text-base-content/80"
-								>Task Management</span
-							>
+							<span class="text-sm font-medium text-base-content/80">
+								Task Management
+							</span>
 						</div>
 						<div
 							class="flex flex-col items-center gap-2 rounded-xl bg-base-100/60 p-4 backdrop-blur-sm"
 						>
 							<Clipboard class_names="text-info h-8 w-8" />
-							<span class="text-sm font-medium text-base-content/80"
-								>Local Storage</span
-							>
+							<span class="text-sm font-medium text-base-content/80">
+								Local Storage
+							</span>
 						</div>
 						<div
 							class="flex flex-col items-center gap-2 rounded-xl bg-base-100/60 p-4 backdrop-blur-sm"
 						>
 							<BarChart class_names="text-warning h-8 w-8" />
-							<span class="text-sm font-medium text-base-content/80"
-								>Progress Tracking</span
-							>
+							<span class="text-sm font-medium text-base-content/80">
+								Progress Tracking
+							</span>
 						</div>
 						<div
 							class="flex flex-col items-center gap-2 rounded-xl bg-base-100/60 p-4 backdrop-blur-sm"
 						>
 							<LightningBolt class_names="text-accent h-8 w-8" />
-							<span class="text-sm font-medium text-base-content/80"
-								>Real-time Updates</span
-							>
+							<span class="text-sm font-medium text-base-content/80">
+								Real-time Updates
+							</span>
 						</div>
 					</div>
 				</div>

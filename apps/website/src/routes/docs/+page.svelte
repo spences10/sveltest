@@ -250,8 +250,10 @@
 						We support the <a
 							href="https://llms.txt"
 							class="link"
-							target="_blank">llms.txt convention</a
-						> for making documentation available to large language models
+							target="_blank"
+						>
+							llms.txt convention
+						</a> for making documentation available to large language models
 						and the applications that make use of them.
 					</p>
 

@@ -292,8 +292,9 @@
 						<p class="text-sm text-base-content/70">
 							Comprehensive tests available in <code
 								class="rounded bg-base-300/50 px-2 py-1"
-								>calculator.svelte.test.ts</code
 							>
+								calculator.svelte.test.ts
+							</code>
 						</p>
 					</div>
 				</div>
@@ -589,9 +590,9 @@
 						<div class="space-y-3 rounded-lg bg-base-300/20 p-4">
 							<div class="form-control">
 								<label class="label cursor-pointer">
-									<span class="label-text"
-										>Enable Remember Me Option</span
-									>
+									<span class="label-text">
+										Enable Remember Me Option
+									</span>
 									<input
 										type="checkbox"
 										class="checkbox"
@@ -601,9 +602,9 @@
 							</div>
 							<div class="form-control">
 								<label class="label cursor-pointer">
-									<span class="label-text"
-										>Enable Forgot Password Link</span
-									>
+									<span class="label-text">
+										Enable Forgot Password Link
+									</span>
 									<input
 										type="checkbox"
 										class="checkbox"

@@ -92,8 +92,10 @@
 				<span
 					class="text-error"
 					aria-label="required"
-					data-testid="required-indicator">*</span
+					data-testid="required-indicator"
 				>
+					*
+				</span>
 			{/if}
 		</span>
 	</label>

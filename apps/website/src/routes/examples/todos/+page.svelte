@@ -38,10 +38,10 @@
 			>
 				Interactive todo demonstration for testing form actions
 				<br />
-				<span class="text-base text-base-content/60"
-					>Now using local storage with comprehensive testing
-					capabilities</span
-				>
+				<span class="text-base text-base-content/60">
+					Now using local storage with comprehensive testing
+					capabilities
+				</span>
 			</p>
 		</div>
 

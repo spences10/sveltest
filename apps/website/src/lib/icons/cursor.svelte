@@ -23,7 +23,8 @@
 	viewBox="0 0 32 32"
 	aria-label={aria_label}
 	role="img"
-	><path
+>
+	<path
 		fill="color-mix(in srgb, currentColor 80%, black)"
 		d="M3.75 9v14h24.5V9L16 2"
 	/><path
@@ -35,5 +36,5 @@
 	/><path
 		fill="color-mix(in srgb, currentColor 10%, white)"
 		d="M3.75 9h24.5L16 16"
-	/></svg
->
+	/>
+</svg>
