@@ -89,12 +89,9 @@
 		}).format(date);
 	}
 
-	// Focus action for auto-focus on edit input
-	function focus(element: HTMLElement) {
+	function focus(element: HTMLInputElement) {
 		element.focus();
-		if (element instanceof HTMLInputElement) {
-			element.select();
-		}
+		element.select();
 	}
 </script>
 
@@ -376,7 +373,7 @@
 												onkeydown={(e) => handle_edit_keydown(e)}
 												onblur={save_edit}
 												data-testid="edit-todo-input"
-												use:focus
+												{@attach focus}
 											/>
 										{:else}
 											<button
