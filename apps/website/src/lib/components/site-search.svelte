@@ -182,8 +182,10 @@
 						in {filter}
 					{/if}
 				</div>
-				{#each search_results as result}
-					{@const IconComponent = get_result_icon(result.type)}
+				{#each search_results as result (result.id)}
+					{const IconComponent = $derived(
+						get_result_icon(result.type),
+					)}
 					<a
 						href={result.url}
 						class="flex items-center gap-3 rounded-lg p-3 transition-colors hover:bg-base-200"

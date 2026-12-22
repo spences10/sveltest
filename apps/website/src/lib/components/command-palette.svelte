@@ -163,7 +163,9 @@
 				</div>
 				<ul role="listbox">
 					{#each command_palette_state.recent as href, index (href)}
-						{@const item = results.find((r) => r.url === href)}
+						{const item = $derived(
+							results.find((r) => r.url === href),
+						)}
 						{#if item}
 							<li
 								role="option"
@@ -201,7 +203,9 @@
 					</div>
 					<ul role="listbox">
 						{#each grouped_results.docs as item, index (item.id)}
-							{@const flat_index = get_flat_index('docs', index)}
+							{const flat_index = $derived(
+								get_flat_index('docs', index),
+							)}
 							<li
 								role="option"
 								aria-selected={flat_index === selected_index}
@@ -247,7 +251,9 @@
 					</div>
 					<ul role="listbox">
 						{#each grouped_results.examples as item, index (item.id)}
-							{@const flat_index = get_flat_index('examples', index)}
+							{const flat_index = $derived(
+								get_flat_index('examples', index),
+							)}
 							<li
 								role="option"
 								aria-selected={flat_index === selected_index}
@@ -289,9 +295,8 @@
 					</div>
 					<ul role="listbox">
 						{#each grouped_results.components as item, index (item.id)}
-							{@const flat_index = get_flat_index(
-								'components',
-								index,
+							{const flat_index = $derived(
+								get_flat_index('components', index),
 							)}
 							<li
 								role="option"

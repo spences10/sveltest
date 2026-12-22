@@ -8,12 +8,11 @@ catalog:
   '@changesets/cli': ^3.0.3
   '@playwright/test': 1.66.1
   '@types/node': ^26.5.1
-  '@typescript/native': npm:typescript@^7.0.2
   '@vitest/browser-playwright': 5.1.2
   '@vitest/coverage-v8': 5.1.2
   playwright: 1.66.1
   tsx: ^4.23.13
-  typescript: ^6.0.3
+  typescript: ^7.1.2
   valibot: ^1.5.0
   vite-plus: 1.11.1
   vitest: 5.1.2
@@ -26,7 +25,3 @@ allowBuilds:
 overrides:
   vite@*: 'catalog:'
   vitest@*: 'catalog:'
-peerDependencyRules:
-  allowedVersions:
-    # Vite+ core exposes Vite 8 APIs but uses Vite+'s package version.
-    vite: '8.4.4001'

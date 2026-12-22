@@ -6,7 +6,7 @@ import {
 	vi,
 } from 'vite-plus/test';
 import { render } from 'vitest-browser-svelte';
-import { page } from 'vite-plus/test/browser';
+import { page, userEvent } from 'vite-plus/test/browser';
 import TodoManager from './todo-manager.svelte';
 
 // Mock Element.animate for Svelte 5 transitions
@@ -289,6 +289,26 @@ describe('TodoManager', () => {
 			await expect
 				.element(page.getByText('Test todo'))
 				.toBeInTheDocument();
+		});
+
+		test('focuses and selects the todo text when editing starts', async () => {
+			const test_todo = {
+				id: '1',
+				text: 'Test todo',
+				completed: false,
+				createdAt: new Date(),
+				updatedAt: new Date(),
+			};
+			mock_todo_state.filtered_todos = [test_todo];
+
+			await render(TodoManager);
+			await page.getByTestId('todo-text').click();
+
+			const input = page.getByTestId('edit-todo-input');
+			await expect.element(input).toHaveFocus();
+			await expect.element(input).toHaveValue(test_todo.text);
+			await userEvent.keyboard('New');
+			await expect.element(input).toHaveValue('New');
 		});
 
 		test('should render todo checkbox', async () => {
