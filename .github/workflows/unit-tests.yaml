@@ -72,6 +72,9 @@ jobs:
             exit 1
           fi
 
+      - name: Check types, lint and formatting
+        run: pnpm check
+
       - name: Build application
         run: pnpm --filter @sveltest/website build
 
