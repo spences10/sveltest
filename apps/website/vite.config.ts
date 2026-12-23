@@ -1,7 +1,7 @@
 import adapter from '@sveltejs/adapter-cloudflare';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { mdsvex } from 'mdsvex';
-import mdsvex_config from './mdsvex.config.js';
+import mdsvex_config, { warning_filter } from './mdsvex.config.js';
 
 // Vitest's browser mocker can transform SvelteKit SSR imports before its
 // runner global is initialized. Provide a non-overwriting fallback until
@@ -23,9 +23,13 @@ import { playwright } from 'vite-plus/test/browser-playwright';
 
 export default defineConfig({
 	plugins: [
+		mdsvex(mdsvex_config),
 		sveltekit({
-			preprocess: [vitePreprocess(), mdsvex(mdsvex_config)],
-			compilerOptions: { experimental: { async: true } },
+			preprocess: [vitePreprocess()],
+			compilerOptions: {
+				experimental: { async: true },
+				warningFilter: warning_filter,
+			},
 			extensions: ['.svelte', '.md'],
 			adapter: adapter(),
 			experimental: { remoteFunctions: true },

@@ -57,28 +57,3 @@ export function render_code(
 		) ?? ''
 	);
 }
-
-/**
- * mdsvex highlighter supporting Shiki, VitePress, and
- * rehype-pretty-code fence metadata such as `{1,3-4}`, `/word/`,
- * `:line-numbers=10`, and `title="file.ts"`.
- */
-export function highlight_code(
-	code: string,
-	language?: string | null,
-	meta?: string | null,
-) {
-	const html = render_code(code, language, meta);
-	const label = language_label(language);
-	const icon = language_icon(language);
-	const last_line = html.match(/class="ln">(\d+)</g)?.at(-1) ?? '';
-	const digits = Math.max(1, last_line.replace(/\D/g, '').length);
-	const props = [
-		`html={${JSON.stringify(html)}}`,
-		`digits={${digits}}`,
-		label && `label={${JSON.stringify(label)}}`,
-		icon && `icon={${JSON.stringify(icon)}}`,
-	];
-
-	return `<CodeBlock ${props.filter(Boolean).join(' ')} />`;
-}

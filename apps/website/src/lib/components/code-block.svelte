@@ -8,9 +8,11 @@
 	} from '#lib/markdown/highlighter.js';
 	import '#lib/markdown/twinkleplop.css';
 	import { line_numbers_state } from '#lib/state/line-numbers.svelte.js';
-	import { onMount } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 
 	interface Props {
+		/** Code already highlighted at build time. */
+		children?: Snippet;
 		code?: string;
 		digits?: number;
 		html?: string;
@@ -21,6 +23,7 @@
 	}
 
 	let {
+		children,
 		code = '',
 		digits,
 		html,
@@ -35,7 +38,7 @@
 	let reset_timer: ReturnType<typeof setTimeout> | undefined;
 
 	const rendered_html = $derived(
-		html ?? render_code(code, lang, meta),
+		children ? '' : (html ?? render_code(code, lang, meta)),
 	);
 	const resolved_label = $derived(
 		label ?? (html === undefined ? language_label(lang) : undefined),
@@ -44,7 +47,9 @@
 		icon ?? (html === undefined ? language_icon(lang) : undefined),
 	);
 	const has_line_numbers = $derived(
-		rendered_html.includes('class="ln"'),
+		children
+			? !meta?.includes('no-line-numbers')
+			: rendered_html.includes('class="ln"'),
 	);
 	const resolved_digits = $derived(
 		digits ??
@@ -165,7 +170,11 @@
 		</div>
 		<span class="sr-only" role="status">{copy_status}</span>
 	</div>
-	{@html rendered_html}
+	{#if children}
+		{@render children()}
+	{:else}
+		{@html rendered_html}
+	{/if}
 </div>
 
 <style>
