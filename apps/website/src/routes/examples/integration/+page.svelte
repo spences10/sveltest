@@ -239,8 +239,9 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Component Workflows:</strong> Test complete
-										user interactions across multiple components
+										<strong>Component Workflows:</strong> Test
+										complete user interactions across multiple
+										components
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -248,8 +249,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Event Propagation:</strong> Verify events flow
-										correctly between parent and child components
+										<strong>Event Propagation:</strong> Verify events
+										flow correctly between parent and child components
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -257,8 +258,9 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>State Synchronization:</strong> Ensure shared
-										state updates consistently across components
+										<strong>State Synchronization:</strong> Ensure
+										shared state updates consistently across
+										components
 									</div>
 								</li>
 							</ul>
@@ -269,8 +271,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>SvelteKit Actions:</strong> Test form actions
-										and server-side processing
+										<strong>SvelteKit Actions:</strong> Test form
+										actions and server-side processing
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -278,8 +280,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>API Routes:</strong> Verify API endpoints return
-										correct data and status codes
+										<strong>API Routes:</strong> Verify API endpoints
+										return correct data and status codes
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -287,8 +289,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Error Handling:</strong> Test graceful handling
-										of network failures and API errors
+										<strong>Error Handling:</strong> Test graceful
+										handling of network failures and API errors
 									</div>
 								</li>
 							</ul>
@@ -299,8 +301,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Svelte 5 Runes:</strong> Test $state, $derived,
-										and $effect interactions
+										<strong>Svelte 5 Runes:</strong> Test $state,
+										$derived, and $effect interactions
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -308,8 +310,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Store Integration:</strong> Verify store subscriptions
-										and updates work correctly
+										<strong>Store Integration:</strong> Verify store
+										subscriptions and updates work correctly
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -317,8 +319,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>State Persistence:</strong> Test state preservation
-										across navigation and page reloads
+										<strong>State Persistence:</strong> Test state
+										preservation across navigation and page reloads
 									</div>
 								</li>
 							</ul>
@@ -329,8 +331,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Multi-Step Forms:</strong> Test navigation between
-										form steps and data persistence
+										<strong>Multi-Step Forms:</strong> Test navigation
+										between form steps and data persistence
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -338,8 +340,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Validation Workflows:</strong> Verify real-time
-										validation and error display
+										<strong>Validation Workflows:</strong> Verify
+										real-time validation and error display
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -347,8 +349,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Form Submission:</strong> Test complete submission
-										flow including loading states
+										<strong>Form Submission:</strong> Test complete
+										submission flow including loading states
 									</div>
 								</li>
 							</ul>

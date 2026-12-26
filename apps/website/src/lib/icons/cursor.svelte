@@ -27,13 +27,16 @@
 	<path
 		fill="color-mix(in srgb, currentColor 80%, black)"
 		d="M3.75 9v14h24.5V9L16 2"
-	/><path
+	/>
+	<path
 		fill="color-mix(in srgb, currentColor 60%, black)"
 		d="M16 16V2L3.75 9l24.5 14L16 30L3.75 23"
-	/><path
+	/>
+	<path
 		fill="color-mix(in srgb, currentColor 30%, white)"
 		d="M28.25 9H16v21"
-	/><path
+	/>
+	<path
 		fill="color-mix(in srgb, currentColor 10%, white)"
 		d="M3.75 9h24.5L16 16"
 	/>

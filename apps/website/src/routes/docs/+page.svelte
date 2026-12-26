@@ -216,11 +216,14 @@
 							href="/docs/{topic.slug}"
 							title={topic.title}
 							description={topic.description}
-							icon={icon_map[topic.slug as keyof typeof icon_map] ||
-								BookOpen}
-							color_scheme={color_map[
-								topic.slug as keyof typeof color_map
-							] || 'primary'}
+							icon={
+								icon_map[topic.slug as keyof typeof icon_map] ||
+								BookOpen
+							}
+							color_scheme={
+								color_map[topic.slug as keyof typeof color_map] ||
+								'primary'
+							}
 							test_id="doc-link-{topic.slug}"
 						/>
 					{/each}
@@ -247,14 +250,12 @@
 						Documentation for LLMs
 					</h3>
 					<p class="mb-4 text-base-content/70">
-						We support the <a
-							href="https://llms.txt"
-							class="link"
-							target="_blank"
-						>
+						We support the
+						<a href="https://llms.txt" class="link" target="_blank">
 							llms.txt convention
-						</a> for making documentation available to large language models
-						and the applications that make use of them.
+						</a>
+						for making documentation available to large language
+						models and the applications that make use of them.
 					</p>
 
 					<h4 class="mb-2 text-xl font-semibold">
@@ -330,11 +331,14 @@
 							href="/docs/{topic.slug}"
 							title={topic.title}
 							description={topic.description}
-							icon={icon_map[topic.slug as keyof typeof icon_map] ||
-								BookOpen}
-							color_scheme={color_map[
-								topic.slug as keyof typeof color_map
-							] || 'primary'}
+							icon={
+								icon_map[topic.slug as keyof typeof icon_map] ||
+								BookOpen
+							}
+							color_scheme={
+								color_map[topic.slug as keyof typeof color_map] ||
+								'primary'
+							}
 							{index}
 							test_id="docs-link-{topic.slug}"
 						/>
@@ -349,8 +353,8 @@
 				class="rounded-xl border border-base-300/50 bg-base-100/50 p-6 backdrop-blur-sm"
 			>
 				<p class="mb-4 text-lg text-base-content/70">
-					🚀 <strong>Need something specific?</strong> All documentation
-					pages include:
+					🚀 <strong>Need something specific?</strong> All
+					documentation pages include:
 				</p>
 				<div class="flex flex-wrap justify-center gap-4 text-sm">
 					<span

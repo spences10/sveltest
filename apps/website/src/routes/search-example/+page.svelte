@@ -85,8 +85,8 @@
 				<kbd class="kbd kbd-sm">K</kbd>) to focus any search input.
 			</p>
 			<p>
-				Press <kbd class="kbd kbd-sm">Esc</kbd> to clear the search and
-				unfocus.
+				Press <kbd class="kbd kbd-sm">Esc</kbd> to clear the search
+				and unfocus.
 			</p>
 		</div>
 	</div>

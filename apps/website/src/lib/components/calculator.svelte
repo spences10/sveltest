@@ -19,8 +19,8 @@
 			>
 				C
 			</button>
-			<button class="btn btn-outline btn-sm" disabled> ± </button>
-			<button class="btn btn-outline btn-sm" disabled> % </button>
+			<button class="btn btn-outline btn-sm" disabled>±</button>
+			<button class="btn btn-outline btn-sm" disabled>%</button>
 			<button
 				class="btn btn-sm btn-warning"
 				onclick={() => calculator_state.input_operation('/')}

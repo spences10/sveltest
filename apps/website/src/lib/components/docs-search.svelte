@@ -145,7 +145,8 @@
 			class="input-bordered input flex w-full items-center gap-2 rounded-box input-lg"
 		>
 			{#if is_searching}
-				<span class="loading loading-sm loading-spinner text-primary"
+				<span
+					class="loading loading-sm loading-spinner text-primary"
 				></span>
 			{:else}
 				<Search class_names="h-[1em] opacity-50" />
@@ -179,8 +180,8 @@
 				<div
 					class="mb-2 px-3 py-2 text-sm font-medium text-base-content/70"
 				>
-					Found {search_results.length} result{search_results.length ===
-					1
+					Found
+					{search_results.length} result{search_results.length === 1
 						? ''
 						: 's'}
 				</div>

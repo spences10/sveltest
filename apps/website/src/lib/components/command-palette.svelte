@@ -155,7 +155,10 @@
 			class="flex-1 overflow-y-auto p-2 sm:max-h-[60vh]"
 			aria-label="Search results"
 		>
-			{#if command_palette_state.query.trim() === '' && command_palette_state.recent.length > 0}
+			{#if
+				command_palette_state.query.trim() === '' &&
+				command_palette_state.recent.length > 0
+			}
 				<div
 					class="px-3 py-2 text-xs font-semibold text-base-content/50 uppercase"
 				>
@@ -294,7 +297,9 @@
 						Components
 					</div>
 					<ul role="listbox">
-						{#each grouped_results.components as item, index (item.id)}
+						{#each
+							grouped_results.components as item, index (item.id)
+						}
 							{const flat_index = $derived(
 								get_flat_index('components', index),
 							)}

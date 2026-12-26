@@ -200,7 +200,9 @@
 					<div class="mb-4 grow">
 						<h4 class="mb-2 text-sm font-medium">Key Features:</h4>
 						<ul class="space-y-1">
-							{#each component.features.slice(0, 3) as feature (feature)}
+							{#each
+								component.features.slice(0, 3) as feature (feature)
+							}
 								<li class="flex items-center gap-2 text-xs">
 									<div
 										class="h-1.5 w-1.5 rounded-full bg-success"
@@ -290,9 +292,8 @@
 					<div>
 						<h3 class="mb-3 text-xl font-semibold">Test Coverage</h3>
 						<p class="text-sm text-base-content/70">
-							Comprehensive tests available in <code
-								class="rounded bg-base-300/50 px-2 py-1"
-							>
+							Comprehensive tests available in
+							<code class="rounded bg-base-300/50 px-2 py-1">
 								calculator.svelte.test.ts
 							</code>
 						</p>
@@ -363,7 +364,8 @@
 									<textarea
 										id="modal-content-textarea"
 										class="textarea-bordered textarea w-full"
-										bind:value={modal_content}></textarea>
+										bind:value={modal_content}
+									></textarea>
 								</div>
 							</div>
 						</div>
@@ -657,8 +659,8 @@
 								<strong>Email:</strong> Valid email format required
 							</div>
 							<div class="rounded bg-base-300/30 p-2">
-								<strong>Password:</strong> Minimum 8 characters, uppercase,
-								lowercase, number
+								<strong>Password:</strong> Minimum 8 characters,
+								uppercase, lowercase, number
 							</div>
 						</div>
 					</div>

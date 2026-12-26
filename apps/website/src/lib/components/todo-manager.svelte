@@ -350,9 +350,11 @@
 									<!-- Checkbox -->
 									<div
 										class="tooltip"
-										data-tip={todo.completed
-											? 'Mark as incomplete'
-											: 'Mark as complete'}
+										data-tip={
+											todo.completed
+												? 'Mark as incomplete'
+												: 'Mark as complete'
+										}
 									>
 										<input
 											type="checkbox"
@@ -380,7 +382,8 @@
 												type="button"
 												class="w-full rounded p-2 text-left transition-colors hover:bg-base-200"
 												onclick={() =>
-													start_editing(todo.id, todo.text)}
+													start_editing(todo.id, todo.text)
+												}
 												data-testid="todo-text"
 											>
 												<p
@@ -392,7 +395,10 @@
 												</p>
 												<p class="mt-1 text-xs text-base-content/40">
 													Created: {format_date(todo.createdAt)}
-													{#if todo.updatedAt.getTime() !== todo.createdAt.getTime()}
+													{#if
+														todo.updatedAt.getTime() !==
+														todo.createdAt.getTime()
+													}
 														• Updated: {format_date(todo.updatedAt)}
 													{/if}
 												</p>

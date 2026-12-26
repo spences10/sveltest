@@ -148,9 +148,11 @@
 								class="gap-2 {is_active(link.href)
 									? `bg-${link.color}/10 text-${link.color}`
 									: ''}"
-								{...link.external
-									? { target: '_blank', rel: 'noopener noreferrer' }
-									: {}}
+								{...
+									link.external
+										? { target: '_blank', rel: 'noopener noreferrer' }
+										: {}
+								}
 								role="menuitem"
 								onclick={() => {
 									if (link.external) {
@@ -213,8 +215,8 @@
 											aria-hidden="true"
 										></div>
 										<span>
-											Unit Tests: {github_status.data.unit_tests
-												.status}
+											Unit Tests:
+											{github_status.data.unit_tests.status}
 										</span>
 									</div>
 									<div class="flex items-center gap-2">

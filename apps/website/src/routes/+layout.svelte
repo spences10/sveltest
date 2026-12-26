@@ -68,21 +68,22 @@
 				<div
 					class="flex flex-wrap items-center justify-center gap-1 text-center md:justify-start md:text-left"
 				>
-					<span class="text-base-content/70"> Built with </span>
+					<span class="text-base-content/70">Built with</span>
 					<Robot class_names="text-primary h-4 w-4" />
-					<span class="text-base-content/70"> and </span>
+					<span class="text-base-content/70">and</span>
 					<Heart
 						class_names="text-red-500 h-4 w-4"
 						fill="currentColor"
 					/>
-					<span class="text-base-content/70"> by </span>
+					<span class="text-base-content/70">by</span>
 					<a
 						href="https://scottspence.com"
 						target="_blank"
 						rel="noopener noreferrer"
 						class="link text-base-content/70 hover:text-base-content"
 						onclick={() =>
-							Fathom.trackEvent('scott_spence_site_clicked')}
+							Fathom.trackEvent('scott_spence_site_clicked')
+						}
 					>
 						Scott Spence
 					</a>
@@ -118,8 +119,8 @@
 			<div class="divider my-4"></div>
 			<div class="text-center">
 				<p class="text-sm text-base-content/50">
-					© {new Date().getFullYear()} Sveltest - Open source testing resource
-					for Svelte applications
+					© {new Date().getFullYear()} Sveltest - Open source testing
+					resource for Svelte applications
 				</p>
 			</div>
 		</div>

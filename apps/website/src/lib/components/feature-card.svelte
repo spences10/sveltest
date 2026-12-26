@@ -70,9 +70,11 @@
 			{#if show_button && href && button_text}
 				<a
 					{href}
-					{...is_external_url(href)
-						? { target: '_blank', rel: 'noopener noreferrer' }
-						: {}}
+					{...
+						is_external_url(href)
+							? { target: '_blank', rel: 'noopener noreferrer' }
+							: {}
+					}
 					class="btn btn-{color_scheme} {button_size} gap-2 {button_classes}"
 					onclick={onclick_event}
 				>

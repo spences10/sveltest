@@ -115,7 +115,8 @@
 						href="/examples"
 						class="btn gap-3 btn-outline px-8 backdrop-blur-sm transition-all duration-300 btn-lg hover:bg-base-100/10"
 						onclick={() =>
-							Fathom.trackEvent('explore_examples_clicked')}
+							Fathom.trackEvent('explore_examples_clicked')
+						}
 					>
 						<LightningBolt class_names="h-6 w-6" />
 						Explore Examples
@@ -160,7 +161,8 @@
 				button_text="View on GitHub"
 				color_scheme="primary"
 				onclick_event={() =>
-					Fathom.trackEvent('contribute_code_clicked')}
+					Fathom.trackEvent('contribute_code_clicked')
+				}
 			/>
 
 			<!-- Report Issues -->
@@ -172,7 +174,8 @@
 				button_text="Report Issue"
 				color_scheme="secondary"
 				onclick_event={() =>
-					Fathom.trackEvent('community_report_issue_clicked')}
+					Fathom.trackEvent('community_report_issue_clicked')
+				}
 			/>
 
 			<!-- Share Knowledge -->
@@ -185,7 +188,8 @@
 					button_text="Join Discussion"
 					color_scheme="accent"
 					onclick_event={() =>
-						Fathom.trackEvent('join_discussion_clicked')}
+						Fathom.trackEvent('join_discussion_clicked')
+					}
 				/>
 			</div>
 		</div>
@@ -214,7 +218,8 @@
 							rel="noopener noreferrer"
 							class="btn gap-3 btn-outline px-8 backdrop-blur-sm transition-all duration-300 btn-lg hover:bg-base-100/10"
 							onclick={() =>
-								Fathom.trackEvent('star_on_github_clicked')}
+								Fathom.trackEvent('star_on_github_clicked')
+							}
 						>
 							<GitHub class_names="h-6 w-6" />
 							Star on GitHub
@@ -226,7 +231,8 @@
 							rel="noopener noreferrer"
 							class="btn gap-3 px-8 shadow-xl transition-all duration-300 btn-lg btn-primary hover:scale-105"
 							onclick={() =>
-								Fathom.trackEvent('fork_and_contribute_clicked')}
+								Fathom.trackEvent('fork_and_contribute_clicked')
+							}
 						>
 							<GitHubFork class_names="h-6 w-6" />
 							Fork & Contribute
@@ -278,7 +284,8 @@
 				button_classes="w-full text-lg"
 				button_icon_classes="h-5 w-5"
 				onclick_event={() =>
-					Fathom.trackEvent('cursor_rules_clicked')}
+					Fathom.trackEvent('cursor_rules_clicked')
+				}
 			/>
 
 			<!-- Devin Desktop uses the shared skill directory. -->
@@ -309,7 +316,8 @@
 				button_classes="w-full text-lg"
 				button_icon_classes="h-5 w-5"
 				onclick_event={() =>
-					Fathom.trackEvent('claude_guide_clicked')}
+					Fathom.trackEvent('claude_guide_clicked')
+				}
 			/>
 
 			<!-- Shared Agent Skill -->
@@ -325,7 +333,8 @@
 				button_classes="w-full text-lg"
 				button_icon_classes="h-5 w-5"
 				onclick_event={() =>
-					Fathom.trackEvent('shared_skill_clicked')}
+					Fathom.trackEvent('shared_skill_clicked')
+				}
 			/>
 		</div>
 
@@ -435,7 +444,8 @@
 							href="/docs/getting-started"
 							class="btn gap-2 px-8 btn-lg btn-primary"
 							onclick={() =>
-								Fathom.trackEvent('bottom_get_started_clicked')}
+								Fathom.trackEvent('bottom_get_started_clicked')
+							}
 						>
 							<BookOpen class_names="h-5 w-5" />
 							Get Started
@@ -444,7 +454,8 @@
 							href="/examples"
 							class="btn gap-2 px-8 btn-lg btn-secondary"
 							onclick={() =>
-								Fathom.trackEvent('bottom_explore_examples_clicked')}
+								Fathom.trackEvent('bottom_explore_examples_clicked')
+							}
 						>
 							<LightningBolt class_names="h-5 w-5" />
 							Explore Examples
@@ -453,7 +464,8 @@
 							href="/todos"
 							class="btn gap-2 btn-outline px-8 btn-lg"
 							onclick={() =>
-								Fathom.trackEvent('try_todo_manager_clicked')}
+								Fathom.trackEvent('try_todo_manager_clicked')
+							}
 						>
 							<Clipboard class_names="h-5 w-5" />
 							Try Todo Manager

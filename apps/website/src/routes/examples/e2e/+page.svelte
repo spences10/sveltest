@@ -295,8 +295,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Complete Workflows:</strong> Test entire user
-										journeys from start to finish
+										<strong>Complete Workflows:</strong> Test entire
+										user journeys from start to finish
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -304,8 +304,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>State Persistence:</strong> Verify data persists
-										across page navigation
+										<strong>State Persistence:</strong> Verify data
+										persists across page navigation
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -313,8 +313,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Error Recovery:</strong> Test graceful handling
-										of failures and edge cases
+										<strong>Error Recovery:</strong> Test graceful
+										handling of failures and edge cases
 									</div>
 								</li>
 							</ul>
@@ -325,8 +325,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Browser Compatibility:</strong> Ensure consistent
-										behavior across browsers
+										<strong>Browser Compatibility:</strong> Ensure
+										consistent behavior across browsers
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -334,8 +334,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Device Testing:</strong> Verify responsive design
-										on different screen sizes
+										<strong>Device Testing:</strong> Verify responsive
+										design on different screen sizes
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -343,8 +343,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Feature Detection:</strong> Test progressive
-										enhancement and fallbacks
+										<strong>Feature Detection:</strong> Test
+										progressive enhancement and fallbacks
 									</div>
 								</li>
 							</ul>
@@ -355,8 +355,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Core Web Vitals:</strong> Monitor FCP, LCP,
-										CLS, and other performance metrics
+										<strong>Core Web Vitals:</strong> Monitor FCP,
+										LCP, CLS, and other performance metrics
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -364,8 +364,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Load Performance:</strong> Measure page load
-										times and resource loading
+										<strong>Load Performance:</strong> Measure page
+										load times and resource loading
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -373,8 +373,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Runtime Performance:</strong> Track JavaScript
-										execution and memory usage
+										<strong>Runtime Performance:</strong> Track
+										JavaScript execution and memory usage
 									</div>
 								</li>
 							</ul>
@@ -385,8 +385,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Automated Testing:</strong> Use axe-core for
-										comprehensive accessibility validation
+										<strong>Automated Testing:</strong> Use axe-core
+										for comprehensive accessibility validation
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -394,8 +394,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Keyboard Navigation:</strong> Verify complete
-										keyboard accessibility
+										<strong>Keyboard Navigation:</strong> Verify
+										complete keyboard accessibility
 									</div>
 								</li>
 								<li class="flex items-start gap-3">
@@ -403,8 +403,8 @@
 										class_names="text-success mt-1 h-4 w-4 flex-shrink-0"
 									/>
 									<div>
-										<strong>Screen Reader Support:</strong> Test with assistive
-										technology patterns
+										<strong>Screen Reader Support:</strong> Test with
+										assistive technology patterns
 									</div>
 								</li>
 							</ul>
