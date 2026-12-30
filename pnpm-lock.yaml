@@ -249,10 +249,10 @@ importers:
         version: 3.2.0
       '@fontsource-variable/inter':
         specifier: ^6.0.0
-        version: 6.0.0
+        version: 6.0.1
       '@fontsource-variable/victor-mono':
         specifier: ^6.0.0
-        version: 6.0.0
+        version: 6.0.1
       '@playwright/test':
         specifier: 'catalog:'
         version: 1.66.1
@@ -915,11 +915,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@fontsource-variable/inter@6.0.0':
-    resolution: {integrity: sha512-sMmOXLk3u91uicB3uoUosbHxmCsVDkUmoLLWerjtW84E7GM7+l7UWnL88QpLGBu+Q+LSVGRUAke1POLzaTCFng==}
+  '@fontsource-variable/inter@6.0.1':
+    resolution: {integrity: sha512-VFakf7imBMTVCdtuReS2pq/Bg7oD+aN6iEl50LgA9Xtw8+IiI94JDRfTNhzbtSrOB5a30GddSB0xLOxqvaa8Hw==}
 
-  '@fontsource-variable/victor-mono@6.0.0':
-    resolution: {integrity: sha512-sVOHXtSwt6RlHiLO6mZwPHRTalmP3EFWsm6xsS2YLLSGkFqpGGyfUOIz/pGwKm953Ku2dhXJ0A47Uiqs8AO/5A==}
+  '@fontsource-variable/victor-mono@6.0.1':
+    resolution: {integrity: sha512-/uYgt3MbjiPidyQcoboQALzR1j+gvaTzh2sq5c203KXdl9WYoJCuW55ZzqZeXUOoDVYelRKxulDhcku6vRxAzQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3945,9 +3945,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@fontsource-variable/inter@6.0.0': {}
+  '@fontsource-variable/inter@6.0.1': {}
 
-  '@fontsource-variable/victor-mono@6.0.0': {}
+  '@fontsource-variable/victor-mono@6.0.1': {}
 
   '@img/colour@1.1.0': {}
 
